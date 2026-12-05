@@ -6,6 +6,7 @@
   z-index: 1070;
 }
 
+/* Fixed to the viewport, or to a container that sets transform or contain. */
 .centered {
   left: 50%;
   position: fixed;

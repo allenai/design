@@ -1117,6 +1117,20 @@
      No base rule needed — elements render via their own classes until hidden. */
   html:is([data-system="earthranger"],[data-system="er-legacy"]) .er-hide { display: none; }
 
+  /* The component library embeds the EarthRanger Storybook, so it shows on the
+     two EarthRanger tabs only: SERCA borrows the tokens, not the components. */
+  .er-components { display: none; }
+  html:is([data-brand="earthranger"],[data-brand="er-legacy"]) .er-components { display: block; }
+  .storybook-link { color: var(--c-link); font-weight: 600; }
+  .storybook-frame {
+    background: var(--c-surface);
+    border: 1px solid var(--c-stroke);
+    border-radius: 8px;
+    display: block;
+    height: 760px;
+    width: 100%;
+  }
+
   /* The shared Foundations "Primitive palette" is Strata's own swatches
      (cream, pink, teal, etc.) — not relevant to EarthRanger, which has
      its own primitives grid in the EarthRanger tokens section below. */
@@ -2683,6 +2697,19 @@
       </div>
     </div>
   </section>
+
+  <!-- ─────────── EarthRanger: Component library ─────────── -->
+  <section class="spec er-components" id="er-components">
+    <div class="spec-head">
+      <div class="label">11 — Component library</div>
+      <div>
+        <h2>Component library</h2>
+        <p>The shared React components for the EarthRanger web apps, built in <code>components/</code> and styled only by this system's tokens. The Storybook below follows this tab and its Light/Dark toggle.</p>
+        <p><a class="storybook-link" data-storybook-link href="https://allenai.github.io/design/storybook/" target="_blank" rel="noopener">Open the Storybook in a new tab ↗</a></p>
+      </div>
+    </div>
+    <iframe class="storybook-frame" data-storybook-frame title="EarthRanger component library (Storybook)" loading="lazy"></iframe>
+  </section>
 </main>
 
 <footer>
@@ -3454,6 +3481,31 @@ function bindMeta(systemKey) {
   });
 }
 
+/* The Pages deploy publishes the Storybook beside this page. Opened anywhere
+   it is not, such as from a checkout, the page uses the published copy. */
+const PUBLISHED_STORYBOOK = "https://allenai.github.io/design/storybook/";
+const STORYBOOK_PATH = "/docs/components-featuretip--docs";
+let storybookBase = PUBLISHED_STORYBOOK;
+
+function renderStorybook() {
+  const brand = document.documentElement.dataset.brand;
+  if (brand !== "earthranger" && brand !== "er-legacy") return;
+  const globals = `system:${brand};mode:${document.documentElement.dataset.erMode}`;
+  const url = `${storybookBase}?path=${STORYBOOK_PATH}&globals=${globals}`;
+  const frame = document.querySelector("[data-storybook-frame]");
+  if (frame.getAttribute("src") !== url) frame.setAttribute("src", url);
+  document.querySelector("[data-storybook-link]").href = url;
+}
+
+fetch("storybook/index.json", { method: "HEAD" })
+  .then((response) => {
+    if (response.ok) {
+      storybookBase = new URL("storybook/", location.href).href;
+      renderStorybook();
+    }
+  })
+  .catch(() => {});
+
 /* `data-system` drives the token CSS; `data-brand` is the picked tab. They
    differ only for systems that borrow another's tokens (SERCA → EarthRanger). */
 function applySystem(brandKey) {
@@ -3471,6 +3523,7 @@ function applySystem(brandKey) {
      so these re-render on every switch rather than once. */
   renderTypography();
   renderErPlatformFonts();
+  renderStorybook();
 }
 
 /* EarthRanger's Light/Dark toggle is independent of the system picker —
@@ -3485,6 +3538,7 @@ function applyErMode(mode) {
   renderAliases(document.documentElement.dataset.brand);
   renderErSections();
   bindMeta(document.documentElement.dataset.brand);
+  renderStorybook();
 }
 
 /* ─────────────────────────────────────────────────────────────────

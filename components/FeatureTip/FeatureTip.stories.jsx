@@ -39,7 +39,11 @@ Escape closes it once focus is inside. It holds no copy of its own: pass transla
 button text through \`labels\`. Showing it only once is up to the host app, such as
 by remembering in localStorage that it was closed.`;
 
+// The tip renders inside the story's frame, which `contain` makes the box the
+// centered variant is fixed to, so stories sit inline on the Docs page and
+// follow the toolbar's system and mode.
 const FeatureTipStory = ({ badge, hasImage, hasPointer, isTutorial, ...otherProps }) => {
+  const [container, setContainer] = useState(null);
   const [isShown, setIsShown] = useState(true);
   const [target, setTarget] = useState(null);
 
@@ -51,7 +55,7 @@ const FeatureTipStory = ({ badge, hasImage, hasPointer, isTutorial, ...otherProp
     otherProps.onClose();
   };
 
-  return <div style={{ minHeight: '26rem' }}>
+  return <div ref={setContainer} style={{ contain: 'layout', minHeight: '26rem', position: 'relative' }}>
     <button
       onClick={() => setIsShown(true)}
       ref={setTarget}
@@ -61,14 +65,15 @@ const FeatureTipStory = ({ badge, hasImage, hasPointer, isTutorial, ...otherProp
       {hasPointer ? 'Target' : 'Show tip'}
     </button>
 
-    <FeatureTip
+    {!!container && <FeatureTip
       {...otherProps}
+      container={container}
       hasPointer={hasPointer}
       onClose={onClose}
       show={isShown}
       steps={steps}
       target={target}
-    />
+    />}
   </div>;
 };
 
@@ -86,6 +91,11 @@ const meta = {
       control: 'text',
       description: 'Story control: the badge of the single step. In code, set `badge` on a step.',
       table: { category: 'Variants' },
+    },
+    container: {
+      control: false,
+      description: 'The element the tip renders into. `document.body` by default; '
+        + 'a centered tip is fixed to it when it sets `transform` or `contain`.',
     },
     doneButtonLabel: {
       control: 'text',
@@ -134,7 +144,7 @@ const meta = {
   parameters: {
     docs: {
       description: { component: DESCRIPTION },
-      story: { height: '28rem', inline: false },
+      story: { inline: true },
     },
   },
   render: (args) => <FeatureTipStory {...args} />,

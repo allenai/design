@@ -47,4 +47,6 @@ meant for before touching shared CSS/JS.
   use only the `--er-*` CSS variables from `er-legacy/tokens.css` and
   `earthranger/tokens.css`, never a hard-coded color, and take user-facing text
   as props instead of depending on an app's translation library. They are not in
-  the package's `files` yet, so they are not published.
+  the package's `files` yet, so they are not published. GitHub Pages builds the
+  Storybook into `/storybook/`, and `spec-sheet.html` embeds it in its
+  EarthRanger and ER Legacy tabs.

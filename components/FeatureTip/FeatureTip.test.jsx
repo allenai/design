@@ -42,6 +42,17 @@ describe('FeatureTip', () => {
     expect(screen.queryByTestId('featureTip-pointer')).toBeNull();
   });
 
+  test('renders inside the container it is given', () => {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+
+    renderFeatureTip({ container, hasPointer: false });
+
+    expect(container).toContainElement(screen.getByRole('dialog', { name: 'Sync Your Device' }));
+
+    container.remove();
+  });
+
   test('does not render while it is not shown', () => {
     renderFeatureTip({ show: false });
 

@@ -27,7 +27,7 @@ const ThemeDecorator = (Story, context) => {
     document.documentElement.dataset.theme = mode;
   }, [mode, system]);
 
-  return <div className="storyCanvas">
+  return <div className={`storyCanvas ${context.viewMode === 'docs' ? 'inDocs' : ''}`}>
     <Story />
   </div>;
 };

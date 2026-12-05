@@ -73,7 +73,7 @@ components/         ← shared React components for the EarthRanger web apps
 
 ### EarthRanger component library
 
-`components/` holds React components shared by the EarthRanger web apps. They are styled only through the `--er-*` variables that `earthranger/tokens.css` and `er-legacy/tokens.css` both declare, so one component matches whichever system an app loads, in light or dark. Text is passed in as props, so each app supplies its own translations. Browse them in Storybook, which switches system and mode from its toolbar. The components are not part of the published package yet.
+`components/` holds React components shared by the EarthRanger web apps. They are styled only through the `--er-*` variables that `earthranger/tokens.css` and `er-legacy/tokens.css` both declare, so one component matches whichever system an app loads, in light or dark. Text is passed in as props, so each app supplies its own translations. Browse them in Storybook, which switches system and mode from its toolbar. GitHub Pages publishes it at https://allenai.github.io/design/storybook/, and the spec sheet's EarthRanger and ER Legacy tabs embed it under "Component library", following the tab's system and mode. The components are not part of the published package yet.
 
 ### Strata (Base)
 

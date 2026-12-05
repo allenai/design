@@ -12,7 +12,7 @@ const DISTANCE_FROM_TARGET = 12;
 
 const OPPOSITE_SIDES = { bottom: 'top', left: 'right', right: 'left', top: 'bottom' };
 
-const FloatingTip = ({ children, placement, target, ...otherProps }) => {
+const FloatingTip = ({ children, container, placement, target, ...otherProps }) => {
   const beakRef = useRef(null);
 
   const floating = useFloating({
@@ -43,10 +43,11 @@ const FloatingTip = ({ children, placement, target, ...otherProps }) => {
     />
 
     <div className={styles.surface}>{children}</div>
-  </div>, document.body);
+  </div>, container);
 };
 
 const FeatureTip = ({
+  container,
   doneButtonLabel,
   hasPointer = true,
   labels,
@@ -88,9 +89,16 @@ const FeatureTip = ({
   />;
 
   const dialogProps = { 'aria-labelledby': titleId, onKeyDown, role: 'dialog' };
+  const portalContainer = container ?? document.body;
 
   if (hasPointer) {
-    return <FloatingTip data-testid="featureTip-pointer" placement={placement} target={target} {...dialogProps}>
+    return <FloatingTip
+      container={portalContainer}
+      data-testid="featureTip-pointer"
+      placement={placement}
+      target={target}
+      {...dialogProps}
+    >
       {card}
     </FloatingTip>;
   }
@@ -101,7 +109,7 @@ const FeatureTip = ({
     {...dialogProps}
   >
     <div className={styles.surface}>{card}</div>
-  </div>, document.body);
+  </div>, portalContainer);
 };
 
 export default FeatureTip;
