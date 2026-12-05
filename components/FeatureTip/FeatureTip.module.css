@@ -1,0 +1,28 @@
+.featureTip {
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px rgb(12 12 13 / 10%), 0 1px 2px rgb(12 12 13 / 5%);
+  max-width: calc(100vw - 2rem);
+  width: 21.4375rem;
+  z-index: 1070;
+}
+
+.centered {
+  left: 50%;
+  position: fixed;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.surface {
+  background-color: var(--er-ui-background-elevated-component);
+  border-radius: inherit;
+  position: relative;
+}
+
+.beak {
+  background-color: var(--er-ui-background-elevated-component);
+  height: 1rem;
+  position: absolute;
+  transform: rotate(45deg);
+  width: 1rem;
+}

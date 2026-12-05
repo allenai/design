@@ -64,7 +64,16 @@ scripts/
   compose.ts        ← merges base + overlay → DESIGN.md
 
 spec-sheet.html     ← living demo of every system, published at https://allenai.github.io/design/
+
+components/         ← shared React components for the EarthRanger web apps
+  FeatureTip/       ← one folder per component: .jsx, .module.css, .test.jsx, .stories.jsx
+
+.storybook/         ← the component catalogue (npm run storybook)
 ```
+
+### EarthRanger component library
+
+`components/` holds React components shared by the EarthRanger web apps. They are styled only through the `--er-*` variables that `earthranger/tokens.css` and `er-legacy/tokens.css` both declare, so one component matches whichever system an app loads, in light or dark. Text is passed in as props, so each app supplies its own translations. Browse them in Storybook, which switches system and mode from its toolbar. The components are not part of the published package yet.
 
 ### Strata (Base)
 
@@ -91,6 +100,8 @@ Only define what differs from Strata in the overlay — colors, tokens, or compo
 npm install       # once
 npm run build     # recompose the overlay specs, rebuild every tokens.json and tokens.css
 npm run lint      # validate every product's spec
+npm run storybook # the EarthRanger component catalogue, on port 6006
+npm test          # the component tests
 ```
 
 Rebuild or check a single product while iterating:
