@@ -15,6 +15,7 @@ auto-generated.
 | OlmoEarth | `olmo-earth/DESIGN.md` (currently a stub — identical to Strata until `olmo-earth/DESIGN.src.md` is populated) |
 | EarthRanger | `earthranger/DESIGN.md` |
 | SERCA (Alliance identity — EarthRanger tokens + SERCA marks) | `serca/DESIGN.md` |
+| EarthRanger web components (`components/`, Storybook) | `er-legacy/DESIGN.md` and `earthranger/DESIGN.md` |
 
 Treat that file's tokens as normative. If a change affects `spec-sheet.html`,
 update both and keep them consistent — do not treat one as authoritative and
@@ -41,3 +42,11 @@ meant for before touching shared CSS/JS.
   `npm run build`; never hand-edit them. Renaming a token renames its
   `--er-*`/`--serca-*` variable, which breaks consumers.
 - `npm run lint` runs `@google/design.md lint` against strata/asta/olmo-earth.
+- `components/` holds React components shared by the EarthRanger web apps,
+  catalogued in Storybook (`npm run storybook`) and tested with `npm test`. They
+  use only the `--er-*` CSS variables from `er-legacy/tokens.css` and
+  `earthranger/tokens.css`, never a hard-coded color, and take user-facing text
+  as props instead of depending on an app's translation library. They are not in
+  the package's `files` yet, so they are not published. GitHub Pages builds the
+  Storybook into `/storybook/`, and `spec-sheet.html` embeds it in its
+  EarthRanger and ER Legacy tabs.

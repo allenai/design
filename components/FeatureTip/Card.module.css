@@ -1,0 +1,146 @@
+.card {
+  color: var(--er-ui-text-primary-text);
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+}
+
+.header {
+  align-items: flex-end;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0 1rem 0.5rem;
+}
+
+.headings {
+  align-items: flex-start;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.badge {
+  background-color: var(--er-ui-status-bg-draft-bg);
+  border-radius: 0.25rem;
+  color: var(--er-ui-status-running);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  padding: 0 0.5rem;
+}
+
+.titleRow {
+  align-items: center;
+  display: flex;
+  gap: 0.25rem;
+  min-height: 2.25rem;
+}
+
+.tipIcon {
+  color: var(--er-ui-text-primary-text);
+  flex-shrink: 0;
+}
+
+.title {
+  color: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: normal;
+  margin: 0;
+}
+
+.dismissButton {
+  background: none;
+  border: none;
+  border-radius: 0.3125rem;
+  color: var(--er-ui-icons);
+  cursor: pointer;
+  display: flex;
+  flex-shrink: 0;
+  margin-right: -0.5rem;
+  padding: 0;
+}
+
+.dismissButton:hover {
+  background-color: var(--er-ui-background-elevated-component-0);
+}
+
+.dismissButton:focus-visible {
+  outline: 2px solid var(--er-ui-cta-primary);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 1rem;
+}
+
+.image {
+  aspect-ratio: 311 / 144;
+  background-color: var(--er-ui-background-elevated-component-0);
+  border-radius: 0.5rem;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.body {
+  font-size: 0.9375rem;
+  line-height: normal;
+  margin: 0;
+}
+
+.footer {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.stepCount {
+  color: var(--er-ui-text-secondary-text);
+  flex: 1;
+  font-size: 0.9375rem;
+}
+
+.backButton,
+.primaryButton {
+  border: none;
+  border-radius: 0.3125rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: normal;
+  padding: 0.625rem 1rem;
+}
+
+.backButton:focus-visible,
+.primaryButton:focus-visible {
+  outline: 2px solid var(--er-ui-cta-primary);
+  outline-offset: 2px;
+}
+
+.backButton {
+  background-color: var(--er-ui-background-elevated-component-0);
+  color: var(--er-ui-text-primary-text);
+}
+
+.backButton:hover {
+  background-color: color-mix(in srgb, var(--er-ui-background-elevated-component-0), currentcolor 6%);
+}
+
+.primaryButton {
+  background-color: var(--er-ui-cta-secondary);
+  color: var(--er-ui-cta-text);
+}
+
+.primaryButton:hover {
+  background-color: color-mix(in srgb, var(--er-ui-cta-secondary), currentcolor 10%);
+}
