@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# EarthRanger component library
+
+Shared React components for every EarthRanger web app, such as EarthRanger Web,
+the admin and the Gundi portal. Each is built once here and styled only through
+the design tokens, so the same component matches whichever ER design system an
+app uses.
+
+## How theming works
+
+The ER Legacy and EarthRanger systems each generate a `tokens.css`
+(`er-legacy/tokens.css`, `earthranger/tokens.css`) that declares the same
+`--er-*` CSS variables, in light and dark (`[data-theme="dark"]`). Components
+use only those variables. An app loads the token file for its system and the
+components follow; the **paintbrush** and **mode** controls in the toolbar do
+the same here.
+
+Never hard-code a color in a component. If a token is missing, add it to the
+system's `DESIGN.md` first and regenerate with `npm run build`.
+
+## Writing a component
+
+- One folder per component under `components/`, with its `.jsx`, a
+  `.module.css`, a `.test.jsx` and a `.stories.jsx`.
+- No app-specific dependencies: no Redux, router or translation library. Take
+  user-facing text as props, with English defaults, so each app can pass its
+  own translations.
+- One story per variant the Figma component defines, named the way Figma names
+  them.
+
+## Commands
+
+- `npm run storybook`: this catalogue, on port 6006.
+- `npm run build-storybook`: a static copy in `storybook-static/`.
+- `npm test`: the component tests.
+
+EarthRanger Mobile is React Native, so it cannot use these web components. It
+shares the tokens and the designs, and needs its own builds of each component.

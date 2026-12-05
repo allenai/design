@@ -1,0 +1,35 @@
+name: Components
+
+# Runs the EarthRanger component tests and builds the Storybook, so a broken
+# component or story is caught before it merges.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: components-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Test the components
+        run: npm test
+
+      - name: Build Storybook
+        run: npm run build-storybook

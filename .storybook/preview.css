@@ -1,0 +1,16 @@
+body {
+  font-family: Roboto, Arial, system-ui, sans-serif;
+  margin: 0;
+}
+
+.storyCanvas {
+  background-color: var(--er-ui-background-tertiary-background);
+  box-sizing: border-box;
+  color: var(--er-ui-text-primary-text);
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.storyCanvas.inDocs {
+  min-height: 0;
+}

@@ -73,9 +73,29 @@
     "tokens:upstream:asta": "npx @google/design.md@latest export --format dtcg asta/DESIGN.md > asta/tokens.json",
     "tokens:upstream:olmo-earth": "npx @google/design.md@latest export --format dtcg olmo-earth/DESIGN.md > olmo-earth/tokens.json",
     "tokens:upstream": "npm run tokens:upstream:asta && npm run tokens:upstream:olmo-earth",
-    "lint": "npx @google/design.md lint strata/DESIGN.md && npx @google/design.md lint asta/DESIGN.md && npx @google/design.md lint olmo-earth/DESIGN.md && npx @google/design.md lint earthranger/DESIGN.md && npx @google/design.md lint skylight/DESIGN.md && npx @google/design.md lint serca/DESIGN.md"
+    "lint": "npx @google/design.md lint strata/DESIGN.md && npx @google/design.md lint asta/DESIGN.md && npx @google/design.md lint olmo-earth/DESIGN.md && npx @google/design.md lint earthranger/DESIGN.md && npx @google/design.md lint skylight/DESIGN.md && npx @google/design.md lint serca/DESIGN.md",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "test": "vitest run"
   },
   "dependencies": {
     "yaml": "^2.7.1"
+  },
+  "devDependencies": {
+    "@floating-ui/react-dom": "^2.1.9",
+    "@storybook/addon-a11y": "^11.0.2",
+    "@storybook/addon-docs": "^11.0.2",
+    "@storybook/react-vite": "^11.0.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^29.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   }
 }
