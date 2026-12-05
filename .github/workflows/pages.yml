@@ -1,0 +1,70 @@
+name: Spec sheet
+
+# Publishes spec-sheet.html to GitHub Pages, at https://allenai.github.io/design/,
+# every time main changes. The page loads each system's logos from its assets/
+# folder, so those are published beside it. When the repo has the EarthRanger
+# component Storybook, it is published too, at /design/storybook/, where the
+# spec sheet's EarthRanger tabs embed it.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Deploys run one after another, so none is cut off halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Every folder with a DESIGN.md is a design system, so a new one's logos
+      # are published without editing this workflow.
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          cp spec-sheet.html _site/index.html
+          cp spec-sheet.html _site/spec-sheet.html
+          for spec in */DESIGN.md; do
+            system="$(dirname "$spec")"
+            if [ -d "$system/assets" ]; then
+              mkdir -p "_site/$system"
+              cp -R "$system/assets" "_site/$system/"
+            fi
+          done
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build the component Storybook, when there is one
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.['build-storybook'] ? 0 : 1)"; then
+            npm ci
+            npm run build-storybook
+            cp -R storybook-static _site/storybook
+          else
+            echo "::notice::No Storybook in this repo yet, so only the spec sheet is published."
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # publish to GitHub Pages
+      id-token: write # prove the deploy came from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

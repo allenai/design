@@ -62,6 +62,8 @@ olmo-earth/         ← OlmoEarth product system
 
 scripts/
   compose.ts        ← merges base + overlay → DESIGN.md
+
+spec-sheet.html     ← living demo of every system, published at https://allenai.github.io/design/
 ```
 
 ### Strata (Base)
