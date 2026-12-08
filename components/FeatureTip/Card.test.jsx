@@ -54,6 +54,53 @@ describe('FeatureTip - Card', () => {
     expect(screen.getByText('New in beta')).toBeVisible();
   });
 
+  test('shows an element such as an animation in place of an image', () => {
+    step.media = <p>Hey Atlas!</p>;
+    renderCard();
+
+    expect(screen.getByText('Hey Atlas!')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Open Atlas' })).toBeNull();
+  });
+
+  test('makes its media a button when the step has onMediaClick', async () => {
+    step.media = <p>Hey Atlas!</p>;
+    step.mediaLabel = 'Open Atlas';
+    step.onMediaClick = vi.fn();
+    renderCard();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Open Atlas' }));
+
+    expect(step.onMediaClick).toHaveBeenCalledTimes(1);
+  });
+
+  test('makes its image a button when the step has onMediaClick', async () => {
+    step.image = { alt: 'The Sync button', src: 'sync.png' };
+    step.mediaLabel = 'Open Sync';
+    step.onMediaClick = vi.fn();
+    renderCard();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Open Sync' }));
+
+    expect(step.onMediaClick).toHaveBeenCalledTimes(1);
+  });
+
+  test('shows the badge above the title by default', () => {
+    step.badge = 'New in beta';
+    renderCard();
+
+    expect(screen.getByRole('heading', { name: 'Sync Your Device' }).parentElement)
+      .not.toContainElement(screen.getByText('New in beta'));
+  });
+
+  test('shows the badge beside the title when its placement is inline', () => {
+    step.badge = 'New in beta';
+    step.badgePlacement = 'inline';
+    renderCard();
+
+    expect(screen.getByRole('heading', { name: 'Sync Your Device' }).parentElement)
+      .toContainElement(screen.getByText('New in beta'));
+  });
+
   test('shows only a Close button, with no count, as a single tip', async () => {
     renderCard();
 
