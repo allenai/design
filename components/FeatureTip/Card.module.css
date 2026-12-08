@@ -33,6 +33,7 @@
 .titleRow {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
   min-height: 2.25rem;
 }
@@ -85,6 +86,42 @@
   display: block;
   object-fit: cover;
   width: 100%;
+}
+
+/* Something other than an image, such as an animation. It keeps the image's
+   shape but grows if translated text needs more room. */
+.media,
+.mediaButton {
+  background-color: var(--er-ui-background-elevated-component-0);
+  border-radius: 0.5rem;
+  display: flex;
+  min-height: 9rem;
+  overflow: hidden;
+}
+
+.media .image,
+.mediaButton .image {
+  border-radius: 0;
+}
+
+.mediaButton {
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-align: inherit;
+  transition: box-shadow 0.15s;
+  width: 100%;
+}
+
+.mediaButton:hover {
+  box-shadow: 0 0 0 2px var(--er-ui-cta-primary);
+}
+
+.mediaButton:focus-visible {
+  outline: 2px solid var(--er-ui-cta-primary);
+  outline-offset: 2px;
 }
 
 .body {
