@@ -308,7 +308,7 @@ components:
 
   # ── Elevation ─────────────────────────────────────────────────────
   # The one shadow in the system, for surfaces that float over content
-  # (dropdown menus, info tips). See Elevation & Depth.
+  # (dropdown menus, date picker calendars, info tips). See Elevation & Depth.
   elevation-floating:
     shadowColor: "{colors.extra-dark-teal-10}"
     shadowOffsetX: 0px
@@ -342,6 +342,35 @@ components:
     textColor: "{colors.text}"
     typography: "{typography.body-sm}"
     padding: "{spacing.xs}"
+
+  # ── Date pickers ──────────────────────────────────────────────────
+  # The closed field is an input: it reuses input-default, input-error,
+  # input-disabled and the input-size-* scale, plus a calendar button.
+  # The open calendar is a dropdown-panel. Days follow the dropdown item
+  # look; the today ring is described in the prose.
+  date-picker-header:
+    textColor: "{colors.text}"
+    typography: "{typography.body-sm}"
+  date-picker-weekday:
+    textColor: "{colors.extra-dark-teal-70}"
+    typography: "{typography.body-xs}"
+  date-picker-day:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.text}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.3xs}"
+    height: "{spacing.4xl}"
+  date-picker-day-highlighted:
+    backgroundColor: "{colors.teal-20}"
+  date-picker-day-selected:
+    backgroundColor: "{colors.interactive-default}"
+    textColor: "{colors.cream}"
+  date-picker-day-outside:
+    textColor: "{colors.extra-dark-teal-60}"
+  date-picker-day-disabled:
+    textColor: "{colors.extra-dark-teal-30}"
+  date-picker-range:
+    backgroundColor: "{colors.extra-dark-teal-10}"
 
   # ── Info tips ─────────────────────────────────────────────────────
   info-tip-trigger:
@@ -524,7 +553,7 @@ Heavy shadows are not used. Depth is expressed through tonal layering — surfac
 - `opacity-10` (10%): Light container backgrounds, hover states on text buttons.
 - `opacity-20` (20%): Stroke/border level — input field borders, dividers.
 
-**Floating surfaces** are the one exception. Panels that open over other content — dropdown menus and info tips — use the same fill as inputs with an `extra-dark-teal-20` border and the `elevation-floating` shadow (`extra-dark-teal-10`, 4px down, 12px blur), so they read as above the page rather than part of it. Nothing that sits in the page flow uses this shadow.
+**Floating surfaces** are the one exception. Panels that open over other content — dropdown menus, date picker calendars and info tips — use the same fill as inputs with an `extra-dark-teal-20` border and the `elevation-floating` shadow (`extra-dark-teal-10`, 4px down, 12px blur), so they read as above the page rather than part of it. Nothing that sits in the page flow uses this shadow.
 
 ## Shapes
 
@@ -560,6 +589,18 @@ Use a plain dropdown for short, fixed lists (levels, categories). For long lists
 
 Dropdowns must work from the keyboard: arrow keys move the highlight, Enter selects, Escape closes, and typing in a searchable dropdown filters.
 
+### Date pickers
+
+A date picker's closed state is an input: same fill, `extra-dark-teal-20` stroke, focus, error and disabled states, and the `sm`/`md`/`lg` size scale, with a calendar button at the right in `extra-dark-teal-70`. The placeholder shows the expected format, `MM/DD/YYYY`, in `extra-dark-teal-60`. People can type a date as well as pick one. Typed text is read when the field loses focus or on Enter, which doesn't submit the form. Text that can't be read as a date stays in the field, which takes the input error state with a message underneath; it is never silently cleared.
+
+The open calendar is a floating surface (see Elevation & Depth): `dropdown-panel`, 4px below the field, aligned to its start, about 296px wide. From top to bottom it holds a `date-picker-header` with the month and year in semibold between previous- and next-month arrow buttons, a row of two-letter weekday names in `date-picker-weekday`, a seven-column grid of days starting on Sunday, and a footer with Today and Clear as text buttons above an `extra-dark-teal-10` divider. Show only the weeks that touch the month, and show Clear only when there is a value.
+
+Days are `date-picker-day` cells and follow the dropdown item look: `date-picker-day-highlighted` under the pointer, and `date-picker-day-selected` (`interactive-default` fill, `cream` text, semibold) for the chosen day. Today is semibold with a 1px inset `interactive-default` ring. Days from the months either side fill out the first and last weeks in `date-picker-day-outside`. Days before an allowed minimum use `date-picker-day-disabled` and can't be picked. A date picker can tint a related span of days, such as the dates of a trip, with `date-picker-range` behind the cells; say why in each of those days' accessible names (for example "during your trip").
+
+The calendar opens on the selected day, or on a sensible nearby date when empty (the start of the trip, or today). It closes when a day is picked, on Escape, on a click outside, or when focus moves to something outside it. Clicking the month arrows must not close it: some browsers don't focus a button on click, so focus briefly goes nowhere, and that isn't leaving. Treat dates as calendar days, not moments in time, so a time zone never shifts the day.
+
+Date pickers must work from the keyboard. Down arrow in the field opens the calendar. In the calendar, Left and Right move a day, Up and Down a week, Page Up and Page Down a month, and Home and End go to the start and end of the week; Enter or Space picks the focused day and Escape closes. Picking or closing returns focus to the field. Give the calendar button an accessible name ("Choose a date from the calendar"), give each day its full date as its name ("Monday, December 14, 2026"), and mark today as the current date.
+
 ### Info tips
 
 An info tip keeps secondary explanation — a definition, a rule of thumb — out of the layout until someone asks for it. The trigger is a small circled "i": 18px, `info-tip-trigger` text inside an `extra-dark-teal-40` ring, turning `interactive-default` (ring and letter) on hover, on keyboard focus, and while open. Place it right after the label it explains.
@@ -589,4 +630,4 @@ Avatars display initials, icons, or images in a fixed square container with 4px 
 - **Don't** use status colors (`error-red`, `success-green`, etc.) for decorative or categorical purposes.
 - **Don't** mix button intents within a single action group — pick one hierarchy and apply it consistently.
 - **Don't** use `mono` for UI copy — reserve it for code and model output.
-- **Don't** use the floating-surface shadow on anything that sits in the page flow — it's only for menus and info tips that open over content.
+- **Don't** use the floating-surface shadow on anything that sits in the page flow — it's only for menus, date picker calendars and info tips that open over content.
